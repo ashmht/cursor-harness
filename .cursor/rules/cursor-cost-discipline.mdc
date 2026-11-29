@@ -1,9 +1,5 @@
 ---
-description: >-
-  Cursor token-cost discipline — session length, handoff thresholds, read/MCP
-  scope, model tiering, ranked waste drivers. Apply for long agent sessions,
-  HTML dashboard iteration, CI loops in chat, or when the user asks about
-  context/cost/tokens/optimization.
+description: Cursor token-cost discipline — session length, handoff thresholds, read/MCP scope, model tiering, ranked waste drivers. Apply for long agent sessions, HTML dashboard iteration, CI loops in chat, or when the user asks about context, cost, tokens, or optimization.
 alwaysApply: false
 ---
 

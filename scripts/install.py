@@ -40,7 +40,6 @@ RULE_PROFILES = {
         "patio11-voice.mdc",
         "pragmatic-engineer-voice.mdc",
         "presentation-framing.mdc",
-        "writing-compact.mdc",
     },
     "fintech": {
         "fcis-domain-core.mdc",
