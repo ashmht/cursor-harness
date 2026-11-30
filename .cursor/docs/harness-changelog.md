@@ -2,6 +2,26 @@
 
 Track changes to agent harness infrastructure.
 
+## 2026-11-29 — Rule frontmatter audit, prose merge, and core skill split-compression
+
+- Converted multiline YAML block-scalar descriptions (`>-`) to single-line
+  descriptions in `cursor-cost-discipline.mdc`, `fcis-domain-core.mdc`, and
+  `lang-memory-bank.mdc`, added `description:` to `workflow.mdc`, and enforced
+  single-line `.mdc` descriptions in `scripts/validate.py` + `tests/test_validate.py`.
+- Merged `writing-compact.mdc` into `framing.mdc`, removed
+  `writing-compact.mdc`, and updated `scripts/install.py` and `loop-artifact`.
+- Re-scoped `truth-seeking.mdc` to high-stakes and red-team decisions.
+- Split-compressed `humanizer`, `critical-pr-review`, `pr-critical-thinking`,
+  and `systematic-debugging` by moving heavy examples, scoring formulas, log
+  templates, and extended checklists into `references/`, and synced the
+  `critical-pr-review` check-prior-threads rule and cross-vendor model mapping.
+
+## 2026-11-26 — Codebase onboarding skill
+
+- Added `.cursor/skills/codebase-onboarding/` (scaffold, citation checker,
+  linter, visual card renderer, templates, and CI workflow) plus behavior tests
+  in `tests/test_codebase_onboarding.py`.
+
 ## 2026-11-25 — Subagents, active guard hooks, and upgraded review/writing stack
 
 - Added `.cursor/agents/` (`coder`, `critic`, `scout`, `verifier`) for
@@ -73,7 +93,7 @@ several independent financial-system projects.
   risk gates and kill switches — deny-dominates, exhaustive rule
   evaluation, backtest/live shared exit logic.
 
-## YYYY-MM-DD — Initial Setup
+## Initial Setup
 
 ### Added
 
