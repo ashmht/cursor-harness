@@ -324,8 +324,16 @@ def validate_structure(root: Path, files: list[Path]) -> Layer:
             header = frontmatter(text)
             if header is None:
                 layer.errors.append(f"{relative}: missing rule frontmatter")
-            elif "alwaysApply:" not in header:
-                layer.errors.append(f"{relative}: missing alwaysApply")
+            else:
+                if "alwaysApply:" not in header:
+                    layer.errors.append(f"{relative}: missing alwaysApply")
+                desc = frontmatter_value(header, "description")
+                if not desc:
+                    layer.errors.append(f"{relative}: missing rule frontmatter description")
+                elif desc in {">", ">-", "|", "|-"}:
+                    layer.errors.append(
+                        f"{relative}: rule description must be single-line (Cursor mishandles YAML block scalars)"
+                    )
 
         if path.suffix == ".md" and ".cursor" in path.parts and "agents" in path.parts:
             layer.checked += 1

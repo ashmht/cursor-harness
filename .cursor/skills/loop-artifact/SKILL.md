@@ -89,7 +89,7 @@ Then choose at most one destination adapter:
   medium-specific structure, rendering, and inspection phases
 - live Cursor analysis: Cursor's optional built-in Canvas skill; fall back to
   `loop-html-doc` when Canvas is unavailable
-- Slack or email: `writing-compact.mdc`, `framing.mdc`, applicable voice rule
+- Slack or email: `framing.mdc`, applicable voice rule, `humanizer`
 - Markdown or repository file: native file editing and validation
 
 If one skill owns both purpose and destination, do not add an adapter. Follow

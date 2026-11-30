@@ -1,7 +1,5 @@
 ---
-description: >-
-  Functional-core rules for ledger and domain code. Installed with the fintech
-  profile. A generic core/ directory does not activate this rule.
+description: Functional-core rules for ledger and domain code. Installed with the fintech profile. A generic core/ directory does not activate this rule.
 globs: "**/ledger/**,**/domain/**"
 alwaysApply: false
 ---

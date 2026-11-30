@@ -1,4 +1,5 @@
 ---
+description: Session workflow, pre-PR gates, blind subagent isolation, push safety, and learning loop discipline.
 alwaysApply: true
 ---
 # Workflow

@@ -1,9 +1,9 @@
 ---
-description: Default reasoning discipline — direct answers, stress-test premises, evidence-tagged claims, concise execution mode. Escalates to full red-team protocol when the user says "red team" or the decision has irreversible downside (deploy, money, compliance, customer impact). Do NOT apply to mechanical code chatter, build/test/CI narration, tool-call status messages, or when a dedicated voice/skill rule already owns the artifact (framing, larson-voice, staff-eng-writing, etc.).
+description: Adversarial red-team and high-stakes reasoning discipline — stress-test premises, counter-argue first, evidence-tag claims. Use when the user says "red team" or a decision has irreversible downside (production deploy, money, compliance, customer impact, irreversible ops). Do NOT apply to mechanical code chatter, build/test/CI narration, or when a dedicated voice/skill owns the artifact.
 alwaysApply: false
 ---
 
-# Truth-Seeking — Default Reasoning Discipline
+# Truth-Seeking — High-Stakes & Red-Team Reasoning Discipline
 
 Directness and intellectual honesty by default. Execution mode stays fast; red-team mode goes adversarial when stakes warrant it.
 

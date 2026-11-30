@@ -20,7 +20,7 @@ One finding per comment, three short paragraphs at most:
 Keep each comment under about 90 words of prose; code, suggestion blocks
 and tables don't count. Write it as the user, in the first person. A
 finding you could not confirm is a question ("Does `retry!` reach this when
-the lock is held?"), not a claim.
+the lock is held?"), not a claim. Before posting a policy, intent, or ownership question, check team channels and recent threads first and cite any decision you find instead of asking.
 
 The finding contract labels (`Severity:`, `Behavior:`, `Impact:`,
 `Evidence:`, `Refutation attempted:`, `Suggested direction:`) stay in the

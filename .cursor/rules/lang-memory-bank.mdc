@@ -1,7 +1,5 @@
 ---
-description: >-
-  Load the Ruby memory bank before changing Ruby code. Ruby is the primary
-  language pack for this harness.
+description: Load the Ruby memory bank before changing Ruby code. Ruby is the primary language pack for this harness.
 globs: "**/*.rb,**/*.rake,**/*.gemspec,**/Gemfile,**/Rakefile,**/config.ru"
 alwaysApply: false
 ---

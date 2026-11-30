@@ -144,6 +144,25 @@ class ValidateTests(unittest.TestCase):
             layer = self.mod.validate_structure(root, self.mod.repo_files(root))
             self.assertEqual(layer.errors, [])
 
+    def test_rule_frontmatter_rejects_missing_or_multiline_description(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            rules = root / ".cursor" / "rules"
+            rules.mkdir(parents=True)
+            (rules / "missing.mdc").write_text("---\nalwaysApply: true\n---\nbody\n", encoding="utf-8")
+            (rules / "block.mdc").write_text(
+                "---\ndescription: >-\n  folded line\nalwaysApply: false\n---\nbody\n",
+                encoding="utf-8",
+            )
+            (rules / "good.mdc").write_text(
+                "---\ndescription: Single line rule description.\nalwaysApply: false\n---\nbody\n",
+                encoding="utf-8",
+            )
+            layer = self.mod.validate_structure(root, self.mod.repo_files(root))
+            self.assertTrue(any("missing.mdc" in e and "missing rule frontmatter description" in e for e in layer.errors))
+            self.assertTrue(any("block.mdc" in e and "single-line" in e for e in layer.errors))
+            self.assertFalse(any("good.mdc" in e for e in layer.errors))
+
 
 if __name__ == "__main__":
     unittest.main()
