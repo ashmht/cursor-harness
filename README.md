@@ -27,7 +27,7 @@ credentials, runtime state, or plugin caches.
   `fintech` profiles, plus a non-clobbering config merge.
 - `scripts/validate.py`: layered privacy, portability, secret, structure, and
   syntax validation.
-- `tests/`: behavior tests for the hook, validator, and installer.
+- `tests/`: behavior tests for the guard hooks, session-cost hook, codebase-onboarding skill, validator, and installer.
 
 See [the export inventory](docs/inventory.md) for the inclusion and exclusion
 boundary.
@@ -44,8 +44,9 @@ python3 -m unittest discover -s tests -v
 python3 scripts/validate.py
 ```
 
-Preview the default `core` profile (workflow, Ruby language pack, review,
-cost, and the session hook):
+Preview the default `core` profile (workflow, Ruby language pack, subagents,
+review/debugging/onboarding skills, cost discipline, and the guard + session
+hooks):
 
 ```bash
 python3 scripts/install.py

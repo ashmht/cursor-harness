@@ -18,7 +18,10 @@ The validator fails closed across five layers:
    scan. Public attributions
    `hello@cocoon-ai.com`, `you@example.com`, and `a@b.com` are allowed.
 3. **Secrets:** detects common token, credential, and private-key shapes.
-4. **Structure and reuse:** verifies skill and rule frontmatter, skill names,
+4. **Structure and reuse:** verifies skill frontmatter and directory names,
+   rule frontmatter (requiring `alwaysApply` and a single-line `description`,
+   rejecting YAML block scalars), agent frontmatter (`name`, `description`,
+   `model`, `readonly`), hook template targets in `templates/hooks.example.json`,
    and references to installed local skills.
 5. **Syntax:** parses JSON, parses YAML with PyYAML, compiles Python in memory,
    and runs `bash -n` on executable shell scripts.
@@ -41,7 +44,7 @@ unique internal terminology. Matching is case-insensitive.
 When available, run:
 
 ```bash
-bash -n hooks/session-cost.sh
+bash -n hooks/*.sh
 gitleaks detect --source . --no-banner --redact
 git diff --check
 ```
