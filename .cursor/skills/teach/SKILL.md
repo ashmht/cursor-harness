@@ -270,9 +270,7 @@ Teach in the **Julia Evans register** (`~/.cursor/rules/julia-evans-voice.mdc`):
 warm, concrete, short paragraphs, acknowledge what's hard, invitations not orders.
 For the load-bearing term definitions and the "how is this different from X" answers,
 switch to the **Fowler Bliki register** (`~/.cursor/rules/fowler-voice.mdc`): crisp,
-definitional, cross-referenced. Run the final text through `framing.mdc` /
-`humanizer` to strip AI tells (no "great question," no emoji unless asked, no
-uniform sentence rhythm).
+definitional, cross-referenced. Use `framing.mdc` to check clarity.
 
 ## Anti-patterns
 

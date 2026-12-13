@@ -52,7 +52,12 @@ hooks):
 python3 scripts/install.py
 ```
 
-Writing skills and fintech rules are separate profiles:
+Both `core` and `writing` install the same [communication rule](.cursor/rules/framing.mdc).
+“Help me frame this” asks for feedback on what the reader might misunderstand.
+“Draft a reply” asks for the message itself. A PR review still includes concrete
+comments explaining what can go wrong and how to fix it.
+
+Long-form writing skills and fintech rules are separate profiles:
 
 ```bash
 python3 scripts/install.py --profile writing --profile fintech
@@ -60,6 +65,9 @@ python3 scripts/install.py --profile all
 ```
 
 `example-skill` stays in the repository as a template and is never installed.
+The installer stops before writing if a selected rule or skill entry point is
+missing. The optional `humanizer` now defaults to feedback on documents;
+use `--mode rewrite` to request a rewrite.
 
 Apply only after reviewing the plan:
 

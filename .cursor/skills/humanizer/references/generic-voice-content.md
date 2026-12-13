@@ -37,24 +37,6 @@ precedence. See `../SKILL.md`.
 - Remove pleasantries and unsupported hedging.
 - Do not turn uncertainty into false confidence.
 
-## Slack-native register
-
-`slack-native` is a register, not a voice. It complements the Slack formatting
-rules in `../SKILL.md`.
-
-- Compress by cutting filler, not facts. A one-line answer can be complete
-  when it carries every caveat the author gave.
-- Lowercase sentence starts are allowed when calibration samples support them.
-- Do not gloss shared jargon. Match the audience's acronym-expansion rate.
-- Answer the exact question first. Quote source text afterward only when the
-  thread has enough branches that the reference is otherwise ambiguous.
-- Use numbered lists for a real dependency chain, or for several questions
-  the reader will answer by number ("for 1 - ...").
-- Separate the source's claim from the author's estimate.
-- Preserve harmless inconsistency from real samples. Perfect normalization is
-  a tell.
-- Do not add sign-offs or gratitude scaffolding.
-
 ## Calibration fingerprint
 
 When `--calibrate` is set, read the supplied real, un-AI-edited samples and

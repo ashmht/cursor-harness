@@ -103,7 +103,7 @@ def lint(text: str, where: str, max_words: int, errors: list[str], warnings: lis
     if HEADING.search(words):
         errors.append(f"{where}: no Markdown headings")
     if re.search("[\u2014\u2013]", words):
-        errors.append(f"{where}: em or en dash in prose; run humanizer")
+        errors.append(f"{where}: em or en dash in prose; use a period or comma")
     if OPENER.match(text.strip()):
         warnings.append(f"{where}: opens with filler ({text.strip().split()[0]}...); lead with the point")
     count = len(words.split())

@@ -21,6 +21,7 @@ Run a named specialist skill directly when it covers the request end to end.
 Bypass this composer for:
 
 - PR or diff review
+- messages, email and replies: use `framing.mdc`
 - one-off wording, formatting, concision, or humanizer work
 - documentation drift checks
 - requests that ask only for critique and no revision
@@ -89,7 +90,6 @@ Then choose at most one destination adapter:
   medium-specific structure, rendering, and inspection phases
 - live Cursor analysis: Cursor's optional built-in Canvas skill; fall back to
   `loop-html-doc` when Canvas is unavailable
-- Slack or email: `framing.mdc`, applicable voice rule, `humanizer`
 - Markdown or repository file: native file editing and validation
 
 If one skill owns both purpose and destination, do not add an adapter. Follow
@@ -119,7 +119,7 @@ Apply these only when the child workflow does not already cover them:
 6. **De-pollution.** Remove prompts, hidden instructions, review logs, internal
    scoring, model mechanics, and process scaffolding unless readers need them
    to use or trust the artifact.
-7. **Finalization.** Run `humanizer` as the last prose transformation, then
+7. **Finalization.** For long-form documents, run `humanizer` in detect mode, then
    embed or write the result and perform read-only factual and native-medium
    verification. If verification changes prose, run detection again.
 

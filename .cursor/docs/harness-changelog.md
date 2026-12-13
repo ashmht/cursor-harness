@@ -2,6 +2,18 @@
 
 Track changes to agent harness infrastructure.
 
+## 2026-12-12 — Communication coaching and installation checks
+
+- Core and writing share `framing.mdc`. Asking for feedback preserves the
+  draft. Asking for a rewrite produces revised text. PR comments explain
+  the effect, the relevant sequence of events, and a concrete fix.
+- The optional `humanizer` checks long-form documents in detect mode by
+  default. The separate message guide and Slack presets are retired.
+- The installer checks selected rules and skill entry points before writing.
+  Validation flags leftover skill resources without a top-level `SKILL.md`.
+- The OpenAI critic model is configured in the agent definition rather
+  than repeated in the workflow and review skill.
+
 ## 2026-11-29 — Rule frontmatter audit, prose merge, and core skill split-compression
 
 - Converted multiline YAML block-scalar descriptions (`>-`) to single-line

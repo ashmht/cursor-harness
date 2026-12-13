@@ -25,4 +25,4 @@ Feedback is a claim to verify, not an order to follow.
 4. If feedback conflicts with a decision the user already made, stop and ask the user.
 5. Push back with the trace, test, or caller proving the feedback wrong. If your pushback turns out wrong, state what you checked and fix it.
 6. Fix blocking items (breakage, security) first, then simple ones, then complex ones. Test each fix on its own.
-7. Reply in the review thread (not top-level) stating what changed and where, or why nothing changed. No performative agreement.
+7. When replying in the review thread, answer the concern first. Say what changed and where, or why no change was needed. Cite the check that settles it and flag any remaining uncertainty. Skip the investigation log.

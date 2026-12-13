@@ -17,7 +17,7 @@ They do not replace it.
    - **r/claude / r/claudecode / r/AgentsOfAI / r/aiagents** → `julia-evans-voice.mdc` for "here's what I learned" posts; `pragmatic-engineer-voice.mdc` for "here's what I observed in production" posts.
    - **r/Productivity / r/digitalnomad / r/RemoteWork** → `larson-voice.mdc` essay register.
    - **r/programming / r/ExperiencedDevs** → `pragmatic-engineer-voice.mdc` (reportage) or `fowler-voice.mdc` if defining a pattern.
-2. Read the chosen `.mdc` AND `~/.cursor/rules/framing.mdc` (the anti-AI guardrails) before drafting.
+2. Read the chosen `.mdc` AND `~/.cursor/rules/framing.mdc` (communication guidance) before drafting.
 3. Run the phased Reddit workflow below. The emotional-truth and time-pressure simulation are additive — they make the post sound human even after voice rules are applied.
 4. Skip the Tool/Product Mention step (#4 in intake) by default. Mention a
    company or product only when the user explicitly asks; communities punish
@@ -246,7 +246,7 @@ Count instances of: "honestly," "tbh," "like," "idk," "ngl," "or something," "I 
 - Apply fixes BEFORE final output
 
 After committee fixes, invoke the `humanizer` skill in detect mode with
-scoring. Scan all 46 patterns and preserve this skill's subreddit register.
+scoring. Use the current pattern catalog and preserve this skill's subreddit register.
 Apply only mechanical fixes automatically; never satisfy P44-P46 by inventing
 context, stakes, or specificity.
 

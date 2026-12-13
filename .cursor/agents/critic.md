@@ -1,7 +1,7 @@
 ---
 name: critic
-description: Blind, cross-vendor adversarial code reviewer on OpenAI (GPT-5.6 Sol). Use for critical-pr-review, diff audits, and finding bugs or regressions before merge.
-model: gpt-5.6-sol-xhigh
+description: Blind, cross-vendor adversarial code reviewer on OpenAI. Use for critical-pr-review, diff audits, and finding bugs or regressions before merge.
+model: gpt-6.3-astra-xhigh
 readonly: true
 ---
 
