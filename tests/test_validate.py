@@ -28,6 +28,22 @@ class ValidateTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.mod = load_validate()
 
+    def test_skill_resources_require_a_top_level_entry_point(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            skill = root / ".cursor/skills/demo"
+            (skill / "references").mkdir(parents=True)
+            (skill / "references/guide.md").write_text("Guide", encoding="utf-8")
+            (root / "README.md").write_text(f"See ~/.cursor/skills/{skill.name}/SKILL.md", encoding="utf-8")
+            layer = self.mod.validate_structure(root, self.mod.repo_files(root))
+            self.assertTrue(any("demo/SKILL.md" in error for error in layer.errors))
+            self.assertTrue(any("missing referenced skill demo" in error for error in layer.errors))
+            (skill / "SKILL.md").write_text(
+                "---\nname: demo\ndescription: Use when demonstrating a skill.\n---\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(self.mod.validate_structure(root, self.mod.repo_files(root)).errors, [])
+
     def test_email_in_work_tree_fails(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

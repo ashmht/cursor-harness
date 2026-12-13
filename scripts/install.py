@@ -25,6 +25,7 @@ EXCLUDED_SKILLS = {"example-skill"}
 RULE_PROFILES = {
     "core": {
         "workflow.mdc",
+        "framing.mdc",
         "lang-memory-bank.mdc",
         "cursor-cost-discipline.mdc",
         "truth-seeking.mdc",
@@ -121,9 +122,10 @@ def source_files(profiles: list[str] | None = None) -> list[tuple[Path, Path]]:
     rules, skills, include_hooks = selected_rules_and_skills(selected)
     files: list[tuple[Path, Path]] = []
 
-    for source in sorted(RULES_ROOT.glob("*.mdc")):
-        if source.name not in rules:
-            continue
+    for name in sorted(rules):
+        source = RULES_ROOT / name
+        if source.is_symlink() or not source.is_file():
+            raise ValueError(f"Missing or non-portable rule: {source}")
         files.append((source, Path("rules") / source.name))
 
     for source in sorted(SKILLS_ROOT.rglob("*")):
@@ -136,6 +138,12 @@ def source_files(profiles: list[str] | None = None) -> list[tuple[Path, Path]]:
         if skill_name in EXCLUDED_SKILLS or skill_name not in skills:
             continue
         files.append((source, Path("skills") / relative))
+
+    planned = {dest for _, dest in files}
+    for name in sorted(skills - EXCLUDED_SKILLS):
+        entry = Path("skills") / name / "SKILL.md"
+        if entry not in planned:
+            raise ValueError(f"Missing skill entry point: {entry}")
 
     if include_hooks:
         if AGENTS_ROOT.is_dir():

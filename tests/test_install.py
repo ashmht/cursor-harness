@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -62,7 +63,45 @@ class InstallTests(unittest.TestCase):
         self.assertIn("skills/testing-skills/SKILL.md", relative)
         self.assertNotIn("rules/fcis-domain-core.mdc", relative)
         self.assertNotIn("skills/reddit-post-writer/SKILL.md", relative)
+        self.assertNotIn("skills/humanizer/SKILL.md", relative)
         self.assertFalse(any("example-skill" in path for path in relative))
+
+    def test_core_and_writing_share_one_communication_rule(self) -> None:
+        for profiles in (None, ["writing"], ["core", "writing"], ["all"]):
+            with self.subTest(profiles=profiles):
+                sources = [
+                    src for src, dest in self.mod.source_files(profiles)
+                    if dest == Path("rules/framing.mdc")
+                ]
+                self.assertEqual(len(sources), 1)
+                header = sources[0].read_text(encoding="utf-8").split("---", 2)[1]
+                self.assertIn("alwaysApply: true", header.splitlines())
+
+    def test_missing_rule_only_blocks_profiles_that_select_it(self) -> None:
+        with patch.dict(self.mod.RULE_PROFILES, {"writing": {"missing.mdc"}}):
+            self.assertTrue(self.mod.source_files(["core"]))
+            with self.assertRaisesRegex(ValueError, "missing.mdc"):
+                self.mod.source_files(["writing"])
+
+    def test_incomplete_skill_blocks_install_before_any_writes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target = root / "target"
+            skill = root / "skills" / "demo"
+            skill.mkdir(parents=True)
+            (skill / "notes.md").write_text("old notes", encoding="utf-8")
+            with (
+                patch.object(self.mod, "SKILLS_ROOT", skill.parent),
+                patch.dict(self.mod.SKILL_PROFILES, {"core": {"demo"}}),
+            ):
+                with self.assertRaisesRegex(ValueError, "demo/SKILL.md"):
+                    self.mod.install(target, apply=True, force=True, profiles=["core"])
+                self.assertFalse(target.exists())
+                (skill / "SKILL.md").write_text("restored", encoding="utf-8")
+                self.assertIn(
+                    (skill / "SKILL.md", Path("skills/demo/SKILL.md")),
+                    self.mod.source_files(["core"]),
+                )
 
     def test_all_profile_includes_writing_and_fintech(self) -> None:
         relative = {path.as_posix() for _, path in self.mod.source_files(["all"])}

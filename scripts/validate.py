@@ -289,13 +289,15 @@ def frontmatter_value(header: str, key: str) -> str | None:
 
 def validate_structure(root: Path, files: list[Path]) -> Layer:
     layer = Layer("structure-and-reuse")
-    skill_names = {
-        path.parent.name
-        for path in files
-        if path.name == "SKILL.md"
-        and ".cursor" in path.parts
-        and "skills" in path.parts
-    }
+    skills_root = root / ".cursor" / "skills"
+    skill_files = {path.relative_to(skills_root) for path in files if path.is_relative_to(skills_root)}
+    skill_names = set()
+    for name in sorted({path.parts[0] for path in skill_files if len(path.parts) > 1}):
+        entry = Path(name) / "SKILL.md"
+        if entry not in skill_files:
+            layer.errors.append(f".cursor/skills/{entry}: missing skill entry point")
+        else:
+            skill_names.add(name)
 
     for path in files:
         text = read_text(path)

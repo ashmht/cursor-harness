@@ -1,78 +1,33 @@
 ---
-description: Canonical prose, framing, and pre-send lint guide for Slack, email, DMs, replies, status updates, escalations, and review comments. Triggers on "draft this", "help me frame", "help me word", "rephrase", or "review before I send". Do not apply to mechanical code narration or long-form artifacts owned by another writing skill.
-alwaysApply: false
+description: Use when coaching a writer, drafting a message, or explaining a decision, finding or review to another person.
+alwaysApply: true
 ---
 
-# Framing & Pre-Send Lint
+# Communication coaching
 
-Produce prose that sounds like a thoughtful colleague, not a customer-service
-assistant or a polished social-media template.
+When asked for feedback or help framing a message, coach first. Write a
+complete message when the user asks for a draft or rewrite. A requested PR
+review includes its review comments. Writing is not permission to publish.
 
-## 1. Pick one primary voice
+Read a draft with only the context its recipient has. Say what you understood
+and what you would do next. If that differs from the writer's intent, point
+to the words that caused the mismatch. Recommend the single most useful
+change and explain why. If the draft is clear, say so and stop.
 
-| Artifact | Voice |
-|---|---|
-| Ask, recommendation, pushback, status with analysis | `larson-voice` |
-| Findings, incident, audit, or comparison | `pragmatic-engineer-voice` |
-| Economic impact or build-versus-buy | `patio11-voice` |
-| Tutorial or onboarding | `julia-evans-voice` |
-| Definition, glossary, or named pattern | `fowler-voice` |
+Example: If a draft says “Imports are fixed” but only new files work, a
+support agent might retry yesterday's failed files. Flag which files still
+need a manual retry or another remedy, if known.
 
-Use one primary register. Switch only at section boundaries.
+## When writing
 
-## 2. Match the audience
-
-| Audience | Lead with |
-|---|---|
-| Developers | Exact behavior, path, evidence, and reproduction |
-| Engineering manager | Delivery, owner, dependency, risk, and decision |
-| Product | User behavior, scope, trade-off, and success metric |
-| Support or operations | Symptom, population, workaround, and escalation |
-| Finance | Amount, accounting effect, reconciliation state, and source of truth |
-| Mixed | Plain-language headline; specialist detail in a follow-up |
-
-Expand uncommon acronyms. Translate implementation detail into observable
-behavior. Keep identifiers, numbers, caveats, and evidence when they change the
-decision.
-
-## 3. Structure, truth, and Staff+ posture
-
-- **Answer first / BLUF.** A reply begins with yes, no, status, decision, or the
-  requested fact. A new message opens with the ask, recommendation, or headline.
-- **Two layers.** The main message stands alone on a phone. Logs, chronology,
-  query output, and mechanics go in a thread or follow-up.
-- **Why / What / Impact (in sentences, never `Why:` / `What:` / `Impact:` labels).**
-  Decision pings, escalations, and action-required email answer why now, what
-  one decision is needed, and who/what is affected with a number or deadline.
-- **Default if silent + exact deadline.** State what happens if nobody responds
-  with a date and timezone (`Planning to proceed Friday at 5pm PT unless
-  concerns arrive first`), never "soon", "ASAP", or "EOW".
-- **Truth first.** State what was verified and cite the source. Separate
-  verified fact, inference, potential exposure, and realized impact. Never tag
-  someone to confirm a claim you can verify locally.
-- **Staff+ technical posture.** Verify the code, data, or docs first and bring
-  an opinionated, verified solution. Frame questions as bounded checks against
-  your proposed path (`verified X, planning Y — any reason not to?`), never an
-  open-ended "how should we do this?".
-- **Choose the right surface.** Complex durable work belongs in a document; true
-  urgency belongs in a call or paging path.
-
-## 4. Remove AI tells & Slack formatting
-
-Cut generic praise, "happy to help", "great question", "hope this helps",
-"let me know", empty scaffolding ("it is worth noting", "in summary"),
-unsupported intensifiers ("significantly", "effectively"), abstract verbs
-("fostering", "facilitating", "leveraging"), formulaic three-part lists, emoji
-unless expected, and closing restatements. Vary sentence length and use the
-actual verb.
-
-For Slack: use Slack mrkdwn (not standard Markdown tables or `[text](url)` link
-syntax) and return one paste-ready block for the main message.
-
-## 5. Final pre-send check
-
-1. Answer or BLUF in sentence one; main message stands alone.
-2. Why now, what decision, and who is affected answered in sentences when action is required.
-3. Claims verified or clearly labeled as inference; default-if-silent and exact deadline present when asking.
-4. Vocabulary matches the least technical primary reader; no AI kill-list hits.
-5. Run `humanizer` in detect/rewrite mode before sending.
+- Start with what matters to this reader. Explain the effect in plain language.
+  Use one concrete example when it makes a distinction easier to understand.
+- Verify claims against available sources. Separate observed impact from risk.
+  Keep uncertainty, exceptions and the evidence the reader needs to check the
+  conclusion. Put logs and supporting calculations in a thread or document.
+- If a decision is needed, recommend a path when the evidence supports it.
+  Ask only for the missing decision. Never invent a deadline or commitment.
+- Preserve the author's tone. Use sentence case and capitalize “I” even in
+  casual English. Make the smallest edits that fix grammar or awkward wording.
+- Respect the destination's formatting, required templates, code and identifiers.
+  Use Slack formatting for chat and GitHub Markdown for reviews.

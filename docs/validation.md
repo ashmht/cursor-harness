@@ -22,7 +22,8 @@ The validator fails closed across five layers:
    rule frontmatter (requiring `alwaysApply` and a single-line `description`,
    rejecting YAML block scalars), agent frontmatter (`name`, `description`,
    `model`, `readonly`), hook template targets in `templates/hooks.example.json`,
-   and references to installed local skills.
+   and references to installed local skills. Each skill directory containing
+   resources needs its own `SKILL.md` directly under `.cursor/skills/<name>/`.
 5. **Syntax:** parses JSON, parses YAML with PyYAML, compiles Python in memory,
    and runs `bash -n` on executable shell scripts.
 
