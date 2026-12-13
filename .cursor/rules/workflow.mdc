@@ -48,7 +48,7 @@ Skip steps 1-4 if the user's first message is a quick question needing no code c
     Gemini 4 Neon (medium default; high for complex multi-file). Consult
     `verifier` (read-only, Claude Opus 5.5) at commitment boundaries (plan,
     architecture, or money sign-off and final verification) and `critic`
-    (read-only, blind, GPT-5.6 Sol) for diff review.
+    (read-only, blind, OpenAI) for diff review.
   - **Multi-workstream / heavy orchestration:** Run Claude as orchestrator and
     delegate bounded implementation to `coder` (Gemini 4 Neon).
   - **Never leave bulk reads or reviews on `model: inherit`:** Route codebase,

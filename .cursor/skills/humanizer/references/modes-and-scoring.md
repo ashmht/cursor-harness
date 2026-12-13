@@ -16,7 +16,7 @@ If a substantive gap remains, end with at most 3 one-line questions answerable f
 
 If nothing needed changing, return the text unchanged and say so in one sentence.
 
-When another skill or loop invokes humanizer to finalize a PR body, document, or message, return only the final text, any open questions, and one line naming each number, id, or caveat you cut so the caller can restore it.
+When another skill or loop invokes humanizer to finalize a long-form document, return only the final text, any open questions, and one line naming each number, id, or caveat you cut so the caller can restore it.
 
 ### Detect
 

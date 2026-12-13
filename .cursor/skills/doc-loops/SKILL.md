@@ -29,5 +29,5 @@ description: >-
 | Incident or investigation | `pragmatic-engineer-voice.mdc` |
 | ROI or business case | `patio11-voice.mdc` |
 
-Run `humanizer` last on human-facing prose. Read the selected skill before
+Use `humanizer` for long-form document checks. Read the selected skill before
 starting; each loop owns its stop criteria and verification.

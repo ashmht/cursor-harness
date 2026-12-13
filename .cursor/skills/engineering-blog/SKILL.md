@@ -37,10 +37,10 @@ This skill is the macro workflow. It chains into two specialized skills for the 
 
 | Skill | What it owns | When this skill calls it |
 | ----- | ------------ | ------------------------ |
-| `humanizer` | 46-pattern AI-tell catalog, fabrication boundary, scoring, voice-aware rewrite | Phase 4 lint pass (mandatory before publish) |
+| `humanizer` | Document checks, fact preservation and scoring | Phase 4 lint pass (mandatory before publish) |
 | `technical-writing` | Shipped-code investigation, WordPress publishing, frontmatter | Only for a bounded code-research or WordPress-packaging step |
 
-Voice rules consumed (from `~/.cursor/rules/`): `larson-voice.mdc` (default essay register), `framing.mdc` (anti-AI guardrails). Pick a voice rule before drafting; humanizer will apply it during rewrite.
+Use `larson-voice.mdc` for essay structure and `framing.mdc` for clarity. Preserve the author’s voice.
 
 Do NOT replicate humanizer's pattern catalog or technical-writing's WordPress logic in this skill. Defer.
 
@@ -165,7 +165,7 @@ Invoke the `humanizer` skill on the draft in `detect` mode with scoring, using
 `larson-voice.mdc` as the selected voice context. This is a skill invocation,
 not a shell command or CLI. It will:
 
-- Scan for all 46 AI-writing patterns, including register, grounding, and fabricated specificity
+- Scan the current pattern catalog, including register, grounding, and fabricated specificity
 - Compute a 0-100 AI-tell density score and burstiness (sentence-length variance)
 - Surface a prioritised list of fixes
 

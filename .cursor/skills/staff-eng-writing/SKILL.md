@@ -1,10 +1,9 @@
 ---
 name: staff-eng-writing
 description: >-
-  Write concise, decision-focused engineering documents using BLUF, the Minto
-  Pyramid, just-in-time context, and audience-aware detail. Use for RFCs,
-  proposals, status updates, escalations, risk registers, alignment documents,
-  and launch-readiness plans.
+  Use when writing long-form engineering documents such as RFCs, proposals,
+  risk registers, alignment documents and launch plans. For messages,
+  updates and replies, use `framing.mdc`.
 ---
 
 # Staff Engineer Writing

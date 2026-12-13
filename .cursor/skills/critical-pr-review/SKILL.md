@@ -35,17 +35,19 @@ Evaluate relevant axes separately (note why any high-risk axis is N/A):
 
 ## 4. Finding contract
 
-Every finding needs: `Severity` (`blocking` | `concern` | `nit`), `Location` (`path:line`), `Behavior`, `Impact`, `Evidence`, `Refutation attempted`, and `Suggested direction`. Never report a hypothetical without one reachable path, or call a path hot/dead/absent without evidence. Keep findings tight — avoid padding with speculative secondary issues.
+Keep `Severity` (`blocking` | `concern` | `nit`), `Location` (`path:line`), `Behavior`, `Impact`, `Evidence`, `Refutation attempted`, and `Suggested direction` in the local review record. Never report a hypothetical without one reachable path, or call a path hot/dead/absent without evidence.
+
+For the author, lead with what can go wrong and who it affects. Show one reachable case and recommend a fix. Use `framing.mdc` for clarity, not the local checklist as a comment template.
 
 ## 5. Adjudicate
 
 Merge duplicates by behavior. For each blocking/concern: read one caller/callee hop, check existing guards and tests, compare against unresolved human feedback, and **before posting a `Question:` or policy/intent/ownership concern, search team channels and relevant audit history first** and cite any prior decision found. Downgrade/drop only with concrete refutation; precedent counts only for the same load path, runtime phase, and failure mode. Keep ambiguous boot/money/data-loss risks as `concern`/`blocking`.
 
-For self-review of work done in the current chat, run in a fresh blind subagent given only diff, base/head SHAs, and requirements on a **different model family** (never `inherit`): `critic` (`gpt-5.6-sol-xhigh`) when Gemini/Claude authored; `gemini-4-neon-high` when OpenAI authored.
+For self-review of work done in the current chat, run in a fresh blind subagent given only diff, base/head SHAs, and requirements on a **different model family** (never `inherit`): the configured OpenAI `critic` when Gemini/Claude authored; `gemini-4-neon-high` when OpenAI authored.
 
 ## 6. Act safely & report
 
 - **Own change:** apply concrete fixes, run focused tests + required gates, re-review once.
-- **Another person's change:** post one pending review following `references/pending-review.md` — re-check head SHA, <90w per comment (`Blocking:`/`Nit:`/`Question:`, `path:line`, fix, no contract labels), run `humanizer`, anchor on diff lines (unchanged lines go in review body with head-SHA permalink), run `scripts/post_pending_review.py --dry-run` then live, return the pending URL. Never submit a review without explicit approval.
-- **Report:** mode + reviewed head SHA, concise verdict, findings by axis, refutations, fixes/tests or pending review URL, evidence gaps. Mark stale if head moves.
+- **Another person's change:** follow `references/pending-review.md`. Recheck the head SHA and anchor comments on diff lines. Put other findings in the body with head-SHA permalinks. For a requested pending review, run `scripts/post_pending_review.py --dry-run` before posting and return the pending URL. Never submit a review without explicit approval.
+- **Report:** start with the verdict and why it matters. Give findings in severity order with their locations and axes. Include mode, reviewed head SHA, refutations, fixes/tests or pending review URL, and evidence gaps. Mark stale if the head moves.
 - **Responding to review feedback as author:** read `references/axes-and-feedback.md`.

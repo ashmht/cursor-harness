@@ -7,18 +7,20 @@ edits and submits.
 
 ## Comment shape
 
-One finding per comment, three short paragraphs at most:
+Write one finding per comment. Start with the consequence for the reader
+or system. For a subtle bug, walk through one example in order: what has
+already happened, where the failure occurs and what the next caller does.
 
-1. **The point.** What goes wrong, in the author's terms, in one sentence.
-   Prefix `Blocking:`, `Nit:` or `Question:` when the finding is one of
-   those. A concern gets no prefix, because it is the default.
-2. **The evidence.** One to three sentences: the `path:line` that proves it,
-   the caller or test that is missing, a measured number, a PR it repeats.
-3. **The fix.** One sentence that starts with what to do, or a
-   ```` ```suggestion ```` block when the change fits the anchored lines.
+Let the diff show the line under review. Cite the decisive `path:line` for
+evidence elsewhere. Keep exact names and numbers that help the author verify
+the issue. Leave the rest of the investigation in the local record.
 
-Keep each comment under about 90 words of prose; code, suggestion blocks
-and tables don't count. Write it as the user, in the first person. A
+Recommend the smallest sound fix. If order matters, say what needs to happen
+first and why. Use a `suggestion` block when the change fits the anchor.
+
+Use `Blocking:`, `Nit:` or `Question:` for those findings. A concern gets
+no prefix. Aim for under 90 words of prose. Cut incidental detail before
+cutting a step that explains the bug. Use GitHub Markdown and sentence case. A
 finding you could not confirm is a question ("Does `retry!` reach this when
 the lock is held?"), not a claim. Before posting a policy, intent, or ownership question, check team channels and recent threads first and cite any decision you find instead of asking.
 
@@ -30,24 +32,21 @@ rescues `Timeout`, but not `Faraday::ConnectionFailed`").
 A good one:
 
 ```markdown
-Blocking: an external collaborator who isn't on the default team gets an empty
-200. The controller admits collaborators (`reports_controller.rb:191`) and
-`ReportQuery` counts their items (`report_query.rb:598-606`), but `index` only
-applies `VisibleTeam.restrict`.
+Blocking: External collaborators see an empty report even when they have items.
+The controller lets them in (`reports_controller.rb:191`), but this query
+only includes the default team.
 
-Include `CollaboratorAccess.item_ids_for(user:, org:)` when
-`!visible_team.everyone?`, plus a test for the collaborator case.
+Include their items as `report_query.rb:598-606` does when
+`!visible_team.everyone?`. Test that a collaborator can see their own items.
 ```
 
-Run humanizer in rewrite mode over every comment and the review body. They
-are messages to the PR author, so its message rules apply: answer first, no
-labeled sections, no flattery, no em dashes. Use GitHub Markdown, not Slack
-mrkdwn. Keep identifiers, numbers and code exactly as written.
+Read it once as the author. Can you tell what breaks, when, and what to
+change without opening every reference? Avoid em and en dashes in prose.
 
 ## Review body
 
-One to three sentences: the verdict ("Two blocking issues, both in the retry
-path; the rest are nits."), then any finding that cannot anchor to a diff
+One to three sentences: the verdict and main reason ("I'd wait to merge
+because retries can send duplicate emails."), then any finding that cannot anchor to a diff
 line, with a permalink at the head SHA
 (`https://github.com/<owner>/<repo>/blob/<sha>/<path>#L<n>`). Don't repeat
 the inline comments and don't add headers.

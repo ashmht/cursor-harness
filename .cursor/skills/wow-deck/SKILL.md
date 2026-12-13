@@ -10,9 +10,7 @@ description: >-
   no over-animation). Authors content as JSON; a Python script renders one .html file
   with keyboard/touch nav, a speaker-transcript panel (press S), an overview grid, and
   deep-linkable slides. Use when the user asks to build a presentation, slide deck,
-  pitch deck, keynote, "wow slides", a talk, or to turn a doc/plan into slides. Pair the
-  prose with a voice rule (~/.cursor/rules/<voice>.mdc) and run framing.mdc's anti-em-dash
-  + anti-AI pass on all on-slide and transcript text before rendering.
+  pitch deck, keynote, "wow slides", a talk, or to turn a doc/plan into slides.
 ---
 
 # Wow Deck
@@ -45,9 +43,8 @@ For a live interactive Cursor artifact, use the `canvas` skill.
    Cut to 6 for a pure decision audience; keep proof slides for engineers.
 
 3. **Write the prose in voice.** Pick ONE voice rule from `~/.cursor/rules/` (larson for
-   asks/status, pragmatic-engineer for findings, patio11 for dollarized impact). Then run
-   `~/.cursor/rules/framing.mdc`: BLUF, owned claims, varied sentence rhythm, **no
-   em-dashes**, no AI tells. This applies to BOTH on-slide text and the speaker transcript.
+   asks/status, pragmatic-engineer for findings, patio11 for dollarized impact). Apply
+   `framing.mdc` to both slides and speaker notes.
 
 4. **Author content.json.** One object per slide (types below). Put the spoken script in
    `notes` (string or list). Keep on-slide text short; the transcript carries the words.
@@ -120,7 +117,7 @@ bullets, spin transitions). The build script catches the first two automatically
   OS-native premium faces (SF Pro / Segoe Variable) so it's distinctive without a download.
 - **No Mermaid.** Hand-build diagrams with CSS/SVG (pipeline, bento, aggregate seams). A
   CDN dependency dies on conference wifi.
-- **No em-dashes** in any human-facing text (framing.mdc). En-dashes in numeric ranges
+- **No em-dashes** in slide text or speaker notes. En-dashes in numeric ranges
   (`6-9`, `08-11`) are fine.
 - **Speaker transcript lives in `notes`,** off the projector, toggled with `S`.
 
